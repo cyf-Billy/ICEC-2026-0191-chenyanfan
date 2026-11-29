@@ -40,3 +40,4 @@
 2026-11-24T22:30:00+08:00,归档未执行方案,ok,0,把最初设想的残障关怀防烫水壶构想整理成文档入库（方案00），含设计判断、技术难点、放弃理由、MVP路径,壶口材料最初口误为「硅脂」，已更正为食品级硅胶,本人构想 + 本次整理
 2026-11-29T22:10:00+08:00,开发板接入并识别,ok,0,ESP32-D0WD-V3 rev3.1 经 CH340 接入 COM10；esptool 读芯片信息确认型号，arduino-cli 可烧录,arduino-cli board list 显示 Board Name 为 Unknown（克隆板常见），靠 esptool 才确认芯片,esptool chip-id
 2026-11-29T22:20:00+08:00,极致省电固件实机验证,ok,0,ulp_demo 固件四档全部验证通过：档1基准240MHz、档2省电80MHz关射频、档3浅睡2s周期、档4深睡10s周期；深睡启动计数 2→3→4 与深睡次数 1→2→3 同步递增,修掉两个真 bug：①RTC_NOINIT 变量上电是随机值(读出3亿次启动) ②浅睡期间UART丢数据导致切不出档3,COM10 串口实测
+2026-11-29T22:35:00+08:00,IDE 识别不到开发板包 · 排查与修复,ok,0,根因两条叠加：①IDE 的 arduino-cli.yaml 指向目录联接 C:\...\Arduino15，CLI 跟随 symlink 失败(code 9)；②内置工具 mdns/serial-discovery 目录已存在导致重复安装失败(code 13)。修为：配置 data 与 builtin.libraries 改指真实路径 D:\Arduino15，验证 406 个板型、编译 893612B 通过,另发现端口显示 Unknown 属正常现象（CH340 的 VID/PID 不在板型识别表内），需手动选 ESP32 Dev Module,IDE 日志 %APPDATA%\Arduino IDE\2026-11-24_log.log
